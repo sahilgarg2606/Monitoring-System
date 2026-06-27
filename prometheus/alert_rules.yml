@@ -1,0 +1,34 @@
+groups:
+
+- name: monitoring-alerts
+
+  rules:
+
+  - alert: FastAPIApplicationDown
+
+    expr: up{job="fastapi"} == 0
+
+    for: 1m
+
+    labels:
+      severity: critical
+
+    annotations:
+      summary: FastAPI Application Down
+
+      description: FastAPI is unreachable.
+
+
+  - alert: HighCPUUsage
+
+    expr: 100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 80
+
+    for: 2m
+
+    labels:
+      severity: warning
+
+    annotations:
+      summary: High CPU Usage
+
+      description: CPU usage is above 80%.
